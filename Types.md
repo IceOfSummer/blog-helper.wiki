@@ -34,7 +34,7 @@ type DatasourceItem<UserData extends BaseDatasourceMetadata = BaseDatasourceMeta
 
 `metadata` *UserData* **Required**
 
-页面元数据。建议：自定义的元数据类型应该只能通过不读取文件内容获取。
+页面元数据。
 
 ## BaseDatasourceMetadata
 
