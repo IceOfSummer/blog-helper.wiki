@@ -1,4 +1,3 @@
-
 ## searchPages
 
 搜索所有的页面。
@@ -35,7 +34,7 @@ const pages = searchPages({
 
 ---
 
-`searchPattern` string (Default: `./**/*.{md,mdx}`) 
+`searchPattern` string (Default: `./**/*.{md,mdx}`)
 
 glob 的搜索模式，默认为 `./**/*.{md,mdx}`。
 
@@ -54,6 +53,9 @@ Example:
 
 ```typescript
 const pageSourceBuilder = createPageSourceBuilder<BaseDatasourceMetadata>(pages)
+  .addIndex('isHomePage')
+  .addIndexForArray('tags')
+  .build()
 ```
 
 ---
@@ -61,7 +63,7 @@ const pageSourceBuilder = createPageSourceBuilder<BaseDatasourceMetadata>(pages)
 **Parameters:**
 
 
-`pages` DatasourceItem[]  **Required**
+`pages` [DatasourceItem](https://github.com/IceOfSummer/blog-helper/wiki/Types#DatasourceItem)[]  **Required**
 
 页面标识
 
@@ -71,7 +73,9 @@ const pageSourceBuilder = createPageSourceBuilder<BaseDatasourceMetadata>(pages)
 
 为页面标识的元数据添加索引。
 
-```Example
+**Example:**
+
+```
 pageSourceBuilder
   .addIndex('isHomePage')
   .addIndex('customProps', (val => val.toString()))
@@ -126,7 +130,7 @@ type MyCustomMetadata = BaseDatasourceMetadata & {
 
 此时 `T` 的类型为 `Custom`，而不是 `Custom[]`。
 
-当 `T` 的类型是 `string` | `number` | `boolean` 时，即自定义的元数据类型为 `string[]` | `number[]` | `boolean[]` 时，该参数可选。
+当 `T` 的类型是 `string` | `number` | `boolean` 时，即自定义的元数据类型为 `string[]` | `number[]` | `boolean[]` 时，该 参数可选。
 
 ### build
 
@@ -134,3 +138,90 @@ type MyCustomMetadata = BaseDatasourceMetadata & {
 
 **ReturnType: [PageSource](https://github.com/IceOfSummer/blog-helper/wiki/Types#DatasourceItem)**
 
+## HexoDatasource
+
+**TypeDefine:**
+
+```typescript
+declare class HexoDatasource<PageMetadata extends HexoBasePageMetadata> implements CommonBlogDatasource<PageMetadata, CommonMetadata> {
+    constructor(config: HexoDatasourceConfig);
+    getPageByWebVisitPath(url: WebVisitPath): DatasourceItem<CommonMetadata> | undefined;
+    getConfig<T = Record<string, unknown>>(): Promise<T>;
+    pageHomePosts(page?: number | undefined, size?: number | undefined): Promise<DatasourceItem<CommonMetadata>[]>;
+    homePostSize(): Promise<number>;
+    getAllPages(): Promise<DatasourceItem<CommonMetadata>[]>;
+    getAllStaticResource(): Promise<DatasourceItem[]>;
+    readContent(url: WebVisitPath): Promise<Markdown<PageMetadata> | undefined>;
+    readStaticResourceByWebUrl(url: WebVisitPath): Promise<StaticResource | undefined>;
+    getTagMapping(): Promise<Map<Tag, DatasourceItem<CommonMetadata>[]>>;
+    getCategoriesMapping(): Promise<Map<Tag, DatasourceItem<CommonMetadata>[]>>;
+}
+```
+
+**Constructor:**
+
+`config` [HexoDatasourceConfig](https://github.com/IceOfSummer/blog-helper/wiki/Types#HexoDatasource) **Required**
+
+### getPageByWebVisitPath
+
+根据页面访问路径获取页面标识。
+
+**Parameters:**
+
+`[args0]` WebVisitPath **Required**
+
+页面访问路径。
+
+### getConfig
+
+获取 hexo 配置，该方法将会读取 [HexoDatasourceConfig.configFileName](https://github.com/IceOfSummer/blog-helper/wiki/Types#HexoDatasource) 指定的配置文件。
+
+该方法没有对数据进行任何检查，请自行确保数据类型安全！
+
+### homePostSize
+
+返回首页页面的数量。
+
+### getAllPages
+
+获取所有页面的标识。
+
+### getAllStaticResource
+
+获取所有静态资源
+
+### readContent
+
+根据文件访问路径读取页面内容。
+
+**Parameters:**
+
+`[args0]` WebVisitPath **Required**
+
+页面访问路径。
+
+---
+
+**ReturnType:** [Markdown](https://github.com/IceOfSummer/blog-helper/wiki/Types#Markdown)
+
+### readStaticResourceByWebUrl
+
+根据文件访问路径获取静态资源内容。
+
+**Parameters:**
+
+`[args0]` WebVisitPath **Required**
+
+页面访问路径。
+
+---
+
+**ReturnType:** [StaticResource](https://github.com/IceOfSummer/blog-helper/wiki/Types#StaticResource)
+
+### getTagMapping
+
+获取所有 tag 映射。返回的 `Map` 中，`Key` 是 tag 的名称， `Value` 则是对应页面的标识符。
+
+### getCategoriesMapping
+
+获取所有 categories 映射。返回的 `Map` 中，`Key` 是 tag 的名称， `Value` 则是对应页面的标识符。
