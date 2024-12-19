@@ -81,6 +81,8 @@ pageSourceBuilder
   .addIndex('customProps', (val => val.toString()))
 ```
 
+更多例子可以查阅: [index.test.ts](https://github.com/IceOfSummer/blog-helper/blob/6250f5187edd06f4d38b19896e65f0cf3dc35c3f/blog-helper/__tests__/holder/index.test.ts)
+
 ---
 
 **Parameters:**
@@ -136,7 +138,7 @@ type MyCustomMetadata = BaseDatasourceMetadata & {
 
 创建 `PageSource` 实例。
 
-**ReturnType: [PageSource](https://github.com/IceOfSummer/blog-helper/wiki/Types#DatasourceItem)**
+**ReturnType: [PageSource](https://github.com/IceOfSummer/blog-helper/wiki/Types#PageSource)**
 
 ## HexoDatasource
 
