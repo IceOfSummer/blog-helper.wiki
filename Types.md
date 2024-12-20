@@ -32,7 +32,7 @@ type DatasourceItem<UserData extends BaseDatasourceMetadata = BaseDatasourceMeta
 
 ---
 
-`metadata` *UserData* **Required**
+`metadata` *UserData extends [BaseDatasourceMetadata](#basedatasourcemetadata)* **Required**
 
 页面元数据。
 
