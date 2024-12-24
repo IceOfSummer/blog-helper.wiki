@@ -1,71 +1,65 @@
-## 对于 Next.js 博客的建议
 
-如果您正在使用 Next.js 构建博客，强烈建议您实现如下接口：
+## For Next.js users
+
+If you are using Next.js to build your blog, we strongly suggest implementing this interface:
+
 
 ```typescript
 interface BlogService {
   /**
-   * 获取配置
+   * get config
    */
   getConfig(): Promise<Readonly<DataSourceConfig>>
   /**
-   * 分页获取用于首页展示的博客文章.
-   * @param page 从0开始的页码
-   * @param size 每页大小
+   * page home posts
+   * @param page Page numbers start from 0.
+   * @param size Page size.
    */
   pageHomePosts(page?: number, size?: number): Promise<Readonly<Post[]>>
 
   /**
-   * {@link BlogDataSource#pageHomePosts} 的总博客文章数量
+   * {@link BlogDataSource#pageHomePosts} Total home post size.
    */
   homePostSize(): Promise<number>
 
   /**
-   * 获取所有文章，包括首页的文章
-   * <ul>
-   *   <li>k: 访问路径</li>
-   *   <li>v: 静态资源</li>
-   * </ul>
+   * Get all pages, include the home page.
    */
   getAllPagesUrl(): Promise<Readonly<Array<DatasourceItem>>>
 
   /**
-   * 获取所有静态资源.
-   * @return {} 静态资源
-   * <ul>
-   *   <li>k: 访问路径, see: {@link StaticResource#accessPath}</li>
-   *   <li>v: 静态资源</li>
-   * </ul>
+   * Get all static resources.
    */
   getAllStaticResource(): Promise<Readonly<DatasourceItem[]>>
   /**
-   * 根据访问路径获取Post
+   * Get page by web visit url.
    * @param url url
    */
   getPageByWebUrl(url: WebVisitPath): Promise<Readonly<Post> | undefined>
   /**
-   * 根据访问路径获取静态资源
-   * @return base64 文件内容
+   * Get static resource by web visit url.
    */
   getStaticResourceByWebUrl(url: WebVisitPath): Promise<Readonly<StaticResource> | undefined>
   /**
-   * 获取标签下对应的所有 Post
+   * Get the tags mapping
    */
   getTagMapping(): Promise<Map<Tag, DatasourceItem<CommonMetadata>[]>>
 
   /**
-   * 获取某个分类下对应的所有 Post
+   * Get the categories mapping
    */
   getCategoriesMapping(): Promise<Map<Category, DatasourceItem<CommonMetadata>[]>>
 }
 ```
 
-该接口涵盖了所有必要方法，已足够您构建一个基础的博客。在具体实现上，可以参考：
+This interface covers all necessary method, it's enough to build a basic blog.
+
+`Post` is a type-safe [Markdown](https://github.com/IceOfSummer/blog-helper/wiki/Types#markdown). Do not use [Markdown](https://github.com/IceOfSummer/blog-helper/wiki/Types#markdown) in your blog directly, it is not type safe!
 
 
-## 添加缓存
+## Add cache
 
-推荐打开 TypeScript 的装饰器：
+We suggest to enable the TypeScript decorator:
 
 ```json
 {
@@ -75,7 +69,7 @@ interface BlogService {
 }
 ```
 
-之后可以直接使用本库内置的缓存装饰器：
+After that, you can use our decorator to cache the method's return value:
 
 ```typescript
 import { cached } from 'blog-helper'
@@ -86,12 +80,21 @@ class Greeter {
     }
 
     @cached()
-    greet() {
+    greet(): String {
         return "Hello, " + this.greeting;
     }
+
+
+    @cached({ onlySingleValue: true })
+    getConfig(): Record<string, string> {
+        return {
+            // ...
+        }
+    }
+
 }
 ```
 
-此时 `greet` 方法的返回值将会被缓存，缓存的键将会自动计算，也可以通过参数替换默认的计算方法。
+The return value of `greet` will be cached. The cache key will be generated automatically; you can also specify it in the config.
 
 
