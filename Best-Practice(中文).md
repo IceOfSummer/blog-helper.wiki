@@ -60,7 +60,9 @@ interface BlogService {
 }
 ```
 
-该接口涵盖了所有必要方法，已足够您构建一个基础的博客。在具体实现上，可以参考：
+该接口涵盖了所有必要方法，已足够您构建一个基础的博客。
+
+`Post` 是一个类型安全的 [Markdown](https://github.com/IceOfSummer/blog-helper/wiki/Types#markdown)。您不应该直接使用 [Markdown](https://github.com/IceOfSummer/blog-helper/wiki/Types#markdown)，因为它是类型不安全的。
 
 
 ## 添加缓存
