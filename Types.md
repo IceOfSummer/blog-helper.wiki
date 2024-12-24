@@ -1,6 +1,6 @@
 ## DatasourceItem
 
-一个轻量级的页面标识。
+A light page identifier.
 
 ```typescript
 type DatasourceItem<UserData extends BaseDatasourceMetadata = BaseDatasourceMetadata> = {
@@ -16,29 +16,31 @@ type DatasourceItem<UserData extends BaseDatasourceMetadata = BaseDatasourceMeta
 
 `id` string **Required**
 
-目前实现是页面的访问路径，**即该 id 非固定, 当文件路径修改后, id也会跟着修改!**
+It is the web visit path for the current implementation, which means **the ID is not stable and will change to follow the real file path**.
 
 ---
 
 `type` string **Required**
 
-文件类型，例如 `md`、`mdx` 等。
+File types, such as `md`, `mdx`, etc.
 
 ---
 
 `filepath` string **Required**
 
-文件绝对路径
+The absolute path of the identifier.
 
 ---
 
 `metadata` *UserData extends [BaseDatasourceMetadata](#basedatasourcemetadata)* **Required**
 
-页面元数据。
+Page metadata. To avoid out of memory, please put lightweight data here.
+
 
 ## BaseDatasourceMetadata
 
-页面标识元数据，通常只会包含在不读取文件的前提下获取的数据。
+Base page metadata.
+
 
 ```typescript
 type BaseDatasourceMetadata = {
@@ -51,18 +53,18 @@ type BaseDatasourceMetadata = {
 
 `isHomePage` boolean
 
-是否为首页页面。
+Declare whether is page is home page.
 
 ---
 
 `visitPath` WebVisitPath **Required**
 
-`WebVisitPath` 为 `string[]` 的别名，标识页面的网页访问路径。
+`WebVisitPath` is an alias of `string[]`, it is the web visit path.
 
 
 ## PageSource
 
-页面数据源。
+Page data source.
 
 ```typescript
 type PagesSource<T extends BaseDatasourceMetadata> = {
@@ -77,24 +79,23 @@ type PagesSource<T extends BaseDatasourceMetadata> = {
 
 `getById`
 
-根据 `id` 获取页面。
+Get page by `id`.
 
 ---
 
 `getByIndex`
 
-根据索引获取对应的页面。
+Get pages by index.
 
 ---
 
 `listAll`
 
-列出所有页面
-
+List all pages.
 
 ## HexoDatasourceConfig
 
-hexo 数据源配置。
+Hexo data source config.
 
 ```typescript
 type HexoDatasourceConfig = {
@@ -110,35 +111,36 @@ type HexoDatasourceConfig = {
 
 `rootDirectory` string **Required**
 
-Hexo 博客的根目录
+The root directory of Hexo.
 
 ---
 
 `pageDirectory` string **Required**
 
-存放页面(markdown)的目录，相对于 `rootDirectory` 的路径。
+The directory to save pages(Markdown). A path relative to `rootDirectory`, must nested in `rootDirectory`.
 
 ---
 
 `homePageDirectory` string **Required**
 
-存放首页页面(markdown)的目录，相对于 `rootDirectory` 的路径。
+The directory to save home pages(Markdown). A path relative to `rootDirectory`, must nested in `rootDirectory`.
 
 ---
 
 `staticResourceDirectory` string  **Required**
 
-存放静态资源的目录，相对于 `rootDirectory` 的路径。目前不支持 markdown 和 静态资源混放的操作！
+The directory to save static resources. A path relative to `rootDirectory`, must nested in `rootDirectory`.
+
 
 ---
 
 `configFileName` string (Default: `_config.yaml`)
 
-配置文件名称。
+The config file name of Hexo.
 
 ## Markdown
 
-被读取过的 markdown。
+A parsed markdown.
 
 ```typescript
 type Markdown<T = unknown> = {
@@ -151,9 +153,9 @@ type Markdown<T = unknown> = {
 
 `metadata` T
 
-markdown 顶部的元数据，如果用户没有提供任何元数据，则该值为一个空对象。
+The metadata located at the top of Markdown. If user haven't provide this, it will be an empty object.
 
-一个常见的带元数据的 markdown 格式如下：
+A common markdown format with metadata is as follows:
 
 ```markdown
 ---
@@ -164,7 +166,7 @@ date: 2020/11/11 11:11
 hello world!
 ```
 
-元数据为:
+The metadata is:
 
 ```json
 {
@@ -177,14 +179,14 @@ hello world!
 
 `content` string **Required**
 
-markdown 原始内容，不会包括顶部的元数据。
+The original content of Markdown, not include the top metadata.
 
 ---
 
 
 ## StaticResource
 
-静态资源。
+Static resource.
 
 ```typescript
 type StaticResource = {
@@ -197,10 +199,10 @@ type StaticResource = {
 
 `base64` string **Required**
 
-文件的 base64 格式的数据。
+File base64 data.
 
 ---
 
 `contentType` string **Required**
 
-文件的类型，可以直接用于响应头，非文件后缀。
+File content type, can be used in response header directly.
